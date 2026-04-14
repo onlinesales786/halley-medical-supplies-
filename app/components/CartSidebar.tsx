@@ -11,8 +11,8 @@ import { toAED } from '../constants';
 export default function CartSidebar() {
   const { items, isOpen, closeCart, updateQuantity, removeItem } = useCart();
   const { getProductById } = useProducts();
-  const { data: session } = useSession();
-  const checkoutHref = session ? '/checkout' : '/login?callbackUrl=/checkout';
+  const { data: session, status } = useSession();
+  const checkoutHref = (status === 'loading' || session) ? '/checkout' : '/login?callbackUrl=/checkout';
 
   const enriched = items.map((item) => ({
     ...item,
