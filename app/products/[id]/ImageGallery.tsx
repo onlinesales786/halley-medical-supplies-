@@ -2,15 +2,16 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Plus, Check } from 'lucide-react';
 
 interface ImageGalleryProps {
   image: string;
   name: string;
   isNew: boolean;
+  inStock: boolean;
 }
 
-export default function ImageGallery({ image, name, isNew }: ImageGalleryProps) {
+export default function ImageGallery({ image, name, isNew, inStock }: ImageGalleryProps) {
   const [current, setCurrent] = useState(0);
   // Currently one image per product — thumbnails repeat the same image
   const images = [image, image, image];
@@ -45,12 +46,12 @@ export default function ImageGallery({ image, name, isNew }: ImageGalleryProps) 
 
         {/* Badges */}
         <div className="absolute top-3 left-3 flex flex-col gap-2">
-          <span className="inline-flex items-center gap-1.5 bg-green-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
-            <svg width="8" height="8" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
-              <path d="M20 6L9 17l-5-5"/>
-            </svg>
-            In Stock
-          </span>
+          {inStock && (
+            <span className="inline-flex items-center gap-1.5 bg-green-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
+              <Check size={8} strokeWidth={3} />
+              In Stock
+            </span>
+          )}
         </div>
         {isNew && (
           <span className="absolute top-3 right-3 bg-blue-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
@@ -65,6 +66,7 @@ export default function ImageGallery({ image, name, isNew }: ImageGalleryProps) 
           <button
             key={i}
             onClick={() => setCurrent(i)}
+            aria-label={`View ${name} image ${i + 1}`}
             className={`w-16 h-16 rounded-xl border-2 overflow-hidden bg-gray-50 flex-shrink-0 transition-all ${
               current === i
                 ? 'border-blue-500 ring-2 ring-blue-100'
@@ -82,7 +84,7 @@ export default function ImageGallery({ image, name, isNew }: ImageGalleryProps) 
           </button>
         ))}
         {/* Placeholder "add image" slot — visual only */}
-        <div className="w-16 h-16 rounded-xl border-2 border-dashed border-gray-200 flex items-center justify-center text-gray-300 flex-shrink-0">
+        <div aria-hidden="true" className="w-16 h-16 rounded-xl border-2 border-dashed border-gray-200 flex items-center justify-center text-gray-300 flex-shrink-0">
           <Plus size={18} />
         </div>
       </div>
