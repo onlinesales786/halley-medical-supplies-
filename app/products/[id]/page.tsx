@@ -13,10 +13,13 @@ export default async function ProductDetailPage({
 }) {
   const { id } = await params;
 
+  const numericId = parseInt(id, 10);
+  if (isNaN(numericId)) notFound();
+
   const { data: dbProduct } = await supabaseAdmin
     .from('products')
     .select('*')
-    .eq('id', parseInt(id))
+    .eq('id', numericId)
     .single();
 
   if (!dbProduct) notFound();
@@ -34,6 +37,14 @@ export default async function ProductDetailPage({
   };
 
   const specEntries = Object.entries(dbProduct.specifications || {});
+
+  // Fetch recommended products (excluding current product)
+  const { data: recommendedProducts } = await supabaseAdmin
+    .from('products')
+    .select('*')
+    .eq('is_recommended', true)
+    .neq('id', numericId)
+    .limit(8);
 
   const features = [
     'High-quality medical grade material for professional use',
@@ -210,7 +221,7 @@ export default async function ProductDetailPage({
       </div>
 
       {/* Recommended products */}
-      <RecommendedProducts />
+      <RecommendedProducts dbProducts={recommendedProducts ?? []} />
     </div>
   );
 }
