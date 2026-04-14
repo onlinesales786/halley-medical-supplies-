@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Detail — Full Design Mockup</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 20px;
+  }
+
+  .page-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+
+  /* ─── Navbar ─── */
+  .nav {
+    background: #0c1929;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo { color: #fff; font-weight: 800; font-size: 15px; letter-spacing: -0.3px; }
+  .nav-logo span { color: #3b82f6; }
+  .nav-actions { display: flex; align-items: center; gap: 16px; }
+  .nav-btn { background: #1d4ed8; color: #fff; font-size: 11px; font-weight: 700; padding: 6px 14px; border-radius: 20px; }
+  .nav-cart { color: #94a3b8; font-size: 11px; position: relative; }
+  .nav-cart-dot { position: absolute; top: -4px; right: -6px; width: 14px; height: 14px; background: #ef4444; border-radius: 50%; font-size: 7px; font-weight: 800; display: flex; align-items: center; justify-content: center; color: #fff; }
+
+  /* ─── Breadcrumb ─── */
+  .breadcrumb {
+    padding: 12px 28px;
+    font-size: 11px;
+    color: #94a3b8;
+    background: #f8fafc;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .breadcrumb span { color: #3b82f6; font-weight: 600; }
+
+  /* ─── Main layout: left scrollable + right sticky ─── */
+  .product-layout {
+    display: flex;
+    align-items: flex-start;
+    min-height: 600px;
+  }
+
+  /* LEFT COLUMN */
+  .product-left {
+    flex: 1;
+    padding: 28px;
+    border-right: 1px solid #f1f5f9;
+    overflow: hidden;
+  }
+
+  /* Gallery */
+  .gallery-main {
+    width: 100%;
+    height: 320px;
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .gallery-img-placeholder {
+    width: 160px;
+    height: 160px;
+    background: linear-gradient(135deg, #bfdbfe, #93c5fd);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+  }
+  .gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #475569;
+    backdrop-filter: blur(4px);
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+  }
+  .gallery-arrow.left { left: 12px; }
+  .gallery-arrow.right { right: 12px; }
+  .gallery-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: #22c55e;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+  }
+  .gallery-new-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: #3b82f6;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .gallery-thumbs {
+    display: flex;
+    gap: 10px;
+  }
+  .thumb {
+    width: 62px;
+    height: 62px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    border: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .thumb.active {
+    border-color: #3b82f6;
+    background: #eff6ff;
+  }
+  .thumb-inner {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #bfdbfe, #93c5fd);
+    border-radius: 6px;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .thumb-add {
+    width: 62px;
+    height: 62px;
+    border-radius: 10px;
+    border: 2px dashed #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #94a3b8;
+    cursor: pointer;
+  }
+
+  /* Stacked content sections */
+  .content-section {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid #f1f5f9;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  /* Specs grid */
+  .specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .spec-item {
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .spec-key { font-size: 11px; color: #64748b; font-weight: 600; }
+  .spec-val { font-size: 11px; color: #0f172a; font-weight: 700; }
+
+  /* Description */
+  .desc-text {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.7;
+  }
+  .desc-bar { height: 8px; border-radius: 4px; background: #f1f5f9; margin-bottom: 6px; }
+
+  /* Features */
+  .features-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12px;
+    color: #475569;
+    line-height: 1.5;
+  }
+  .feature-check {
+    width: 18px;
+    height: 18px;
+    background: #dcfce7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* Reviews */
+  .reviews-summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    border: 1px solid #f1f5f9;
+  }
+  .rating-big { font-size: 40px; font-weight: 800; color: #0f172a; line-height: 1; }
+  .rating-stars { color: #f59e0b; font-size: 16px; margin-bottom: 3px; }
+  .rating-count { font-size: 11px; color: #94a3b8; }
+  .rating-bars { flex: 1; }
+  .rating-bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .rating-bar-label { font-size: 10px; color: #64748b; width: 30px; text-align: right; flex-shrink: 0; }
+  .rating-bar-track { flex: 1; height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden; }
+  .rating-bar-fill { height: 100%; border-radius: 3px; background: #f59e0b; }
+  .review-card {
+    border: 1px solid #f1f5f9;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .review-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg,#dbeafe,#93c5fd); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #1d4ed8; }
+  .review-name { font-size: 12px; font-weight: 700; color: #0f172a; }
+  .review-date { font-size: 10px; color: #94a3b8; }
+  .review-stars { color: #f59e0b; font-size: 11px; margin-bottom: 6px; }
+  .review-text { font-size: 12px; color: #475569; line-height: 1.6; }
+
+  /* RIGHT STICKY PANEL */
+  .product-right {
+    width: 300px;
+    flex-shrink: 0;
+    padding: 28px 24px;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    background: #fff;
+  }
+
+  .product-category {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #3b82f6;
+    margin-bottom: 8px;
+  }
+  .product-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .product-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .stars-small { color: #f59e0b; font-size: 12px; }
+  .rating-num { font-size: 11px; font-weight: 700; color: #0f172a; }
+  .rating-rev { font-size: 11px; color: #94a3b8; }
+
+  .price-block { margin-bottom: 16px; }
+  .price-label { font-size: 10px; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+  .price-main { font-size: 30px; font-weight: 800; color: #2563eb; line-height: 1; font-variant-numeric: tabular-nums; }
+  .price-vat { font-size: 10px; color: #94a3b8; margin-top: 2px; }
+
+  .stock-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #16a34a;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .stock-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  .divider { height: 1px; background: #f1f5f9; margin: 16px 0; }
+
+  /* Quantity */
+  .qty-label { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .qty-control {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    width: fit-content;
+    margin-bottom: 14px;
+  }
+  .qty-btn {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+  }
+  .qty-btn:hover { background: #e2e8f0; }
+  .qty-val {
+    width: 44px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    border-left: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    height: 38px;
+    line-height: 38px;
+  }
+
+  /* CTA buttons */
+  .btn-cart {
+    width: 100%;
+    background: #1d4ed8;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 14px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 10px;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-cart:hover { background: #1e40af; }
+  .btn-wishlist {
+    width: 100%;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* Delivery info */
+  .delivery-box {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 14px;
+    border: 1px solid #f1f5f9;
+  }
+  .delivery-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    color: #475569;
+  }
+  .delivery-row:last-child { margin-bottom: 0; }
+  .delivery-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .delivery-strong { font-weight: 700; color: #0f172a; }
+
+  /* Trust badges */
+  .trust-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .trust-badge {
+    flex: 1;
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: 8px;
+    padding: 7px 6px;
+    text-align: center;
+    font-size: 9px;
+    color: #64748b;
+    line-height: 1.4;
+  }
+  .trust-badge strong { display: block; font-size: 12px; margin-bottom: 2px; }
+
+  /* Sticky label */
+  .sticky-label {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #94a3b8;
+    text-align: center;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: center;
+  }
+  .sticky-label::before, .sticky-label::after { content: ''; flex: 1; height: 1px; background: #f1f5f9; }
+
+  /* Approve button */
+  .approve-bar {
+    padding: 20px 28px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .approve-text { font-size: 13px; color: #475569; }
+  .approve-text strong { color: #0f172a; }
+  .approve-btn {
+    background: #1d4ed8;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 24px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: none;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- Nav -->
+  <div class="nav">
+    <div class="nav-logo">Halley <span>Medical</span></div>
+    <div class="nav-actions">
+      <div class="nav-cart">🛒 Cart <span class="nav-cart-dot">2</span></div>
+      <div class="nav-btn">Sign In</div>
+    </div>
+  </div>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    Home &rsaquo; <span>Diagnostics</span> &rsaquo; Advanced Digital Stethoscope
+  </div>
+
+  <!-- Product layout -->
+  <div class="product-layout">
+
+    <!-- LEFT: scrollable content -->
+    <div class="product-left">
+
+      <!-- Gallery -->
+      <div class="gallery-main">
+        <div class="gallery-img-placeholder">🩺</div>
+        <div class="gallery-arrow left">‹</div>
+        <div class="gallery-arrow right">›</div>
+        <div class="gallery-badge">✓ In Stock</div>
+        <div class="gallery-new-badge">New</div>
+      </div>
+      <div class="gallery-thumbs">
+        <div class="thumb active"><div class="thumb-inner">🩺</div></div>
+        <div class="thumb"><div class="thumb-inner">📦</div></div>
+        <div class="thumb"><div class="thumb-inner">🔬</div></div>
+        <div class="thumb-add">+</div>
+      </div>
+
+      <!-- Description -->
+      <div class="content-section">
+        <div class="section-title">
+          <div class="section-icon" style="background:#eff6ff;">📄</div>
+          Description
+        </div>
+        <p class="desc-text">High-fidelity sound for accurate diagnosis. This advanced digital stethoscope delivers exceptional acoustic performance for clinicians and healthcare professionals. Features noise-cancellation technology and Bluetooth connectivity for seamless integration with patient management systems.</p>
+      </div>
+
+      <!-- Specifications -->
+      <div class="content-section">
+        <div class="section-title">
+          <div class="section-icon" style="background:#f0fdf4;">⚙️</div>
+          Specifications
+        </div>
+        <div class="specs-grid">
+          <div class="spec-item"><span class="spec-key">Type</span><span class="spec-val">Digital Electronic</span></div>
+          <div class="spec-item"><span class="spec-key">Frequency</span><span class="spec-val">20Hz – 1000Hz</span></div>
+          <div class="spec-item"><span class="spec-key">Battery</span><span class="spec-val">100+ hours</span></div>
+          <div class="spec-item"><span class="spec-key">Warranty</span><span class="spec-val">1 Year</span></div>
+          <div class="spec-item"><span class="spec-key">Certified</span><span class="spec-val">ISO 13485</span></div>
+          <div class="spec-item"><span class="spec-key">Weight</span><span class="spec-val">320g</span></div>
+        </div>
+      </div>
+
+      <!-- Key Features -->
+      <div class="content-section">
+        <div class="section-title">
+          <div class="section-icon" style="background:#fefce8;">✨</div>
+          Key Features
+        </div>
+        <ul class="features-list">
+          <li class="feature-item"><div class="feature-check">✓</div>High-quality medical grade material for professional use</li>
+          <li class="feature-item"><div class="feature-check">✓</div>Ergonomic design for extended comfortable use</li>
+          <li class="feature-item"><div class="feature-check">✓</div>Bluetooth 5.0 connectivity to patient management apps</li>
+          <li class="feature-item"><div class="feature-check">✓</div>Meets international ISO 13485 safety standards</li>
+          <li class="feature-item"><div class="feature-check">✓</div>Active noise cancellation for accurate auscultation</li>
+        </ul>
+      </div>
+
+      <!-- Reviews -->
+      <div class="content-section">
+        <div class="section-title">
+          <div class="section-icon" style="background:#fdf4ff;">★</div>
+          Customer Reviews
+        </div>
+
+        <div class="reviews-summary">
+          <div>
+            <div class="rating-big">4.8</div>
+            <div class="rating-stars">★★★★★</div>
+            <div class="rating-count">120 reviews</div>
+          </div>
+          <div class="rating-bars">
+            <div class="rating-bar-row"><div class="rating-bar-label">5★</div><div class="rating-bar-track"><div class="rating-bar-fill" style="width:78%"></div></div></div>
+            <div class="rating-bar-row"><div class="rating-bar-label">4★</div><div class="rating-bar-track"><div class="rating-bar-fill" style="width:15%; background:#94a3b8"></div></div></div>
+            <div class="rating-bar-row"><div class="rating-bar-label">3★</div><div class="rating-bar-track"><div class="rating-bar-fill" style="width:5%; background:#94a3b8"></div></div></div>
+            <div class="rating-bar-row"><div class="rating-bar-label">2★</div><div class="rating-bar-track"><div class="rating-bar-fill" style="width:2%; background:#e2e8f0"></div></div></div>
+            <div class="rating-bar-row"><div class="rating-bar-label">1★</div><div class="rating-bar-track"><div class="rating-bar-fill" style="width:0%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">J</div>
+            <div><div class="review-name">John Doe</div><div class="review-date">November 20, 2025</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">Exceeded my expectations! The quality is superb and arrived quickly. Highly recommended for anyone looking for reliable medical supplies.</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8); color:#be185d;">A</div>
+            <div><div class="review-name">Ahmed Al-Fahim</div><div class="review-date">November 22, 2025</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">Excellent quality and fast delivery. Very happy with my purchase. Will definitely buy again.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: sticky buy panel -->
+    <div class="product-right">
+      <div class="sticky-label">Product Details</div>
+
+      <div class="product-category">Diagnostics</div>
+      <div class="product-name">Advanced Digital Stethoscope</div>
+
+      <div class="product-rating-row">
+        <div class="stars-small">★★★★★</div>
+        <div class="rating-num">4.8</div>
+        <div class="rating-rev">· 120 reviews</div>
+      </div>
+
+      <div class="price-block">
+        <div class="price-label">Price</div>
+        <div class="price-main">AED 1,100<span style="font-size:16px; font-weight:600">.96</span></div>
+        <div class="price-vat">Includes VAT</div>
+      </div>
+
+      <div class="stock-badge">
+        <div class="stock-dot"></div>
+        In Stock — Ready to ship
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="qty-label">Quantity</div>
+      <div class="qty-control">
+        <button class="qty-btn">−</button>
+        <div class="qty-val">1</div>
+        <button class="qty-btn">+</button>
+      </div>
+
+      <button class="btn-cart">🛒 Add to Cart</button>
+      <button class="btn-wishlist">♡ Save to Wishlist</button>
+
+      <div class="delivery-box">
+        <div class="delivery-row">
+          <div class="delivery-icon">🚚</div>
+          <div><div class="delivery-strong">Free delivery</div>On orders over AED 367</div>
+        </div>
+        <div class="delivery-row">
+          <div class="delivery-icon">📅</div>
+          <div><div class="delivery-strong">Get it by Dec 6</div>Order in 22h 39m</div>
+        </div>
+        <div class="delivery-row">
+          <div class="delivery-icon">↩️</div>
+          <div>30-day returns policy</div>
+        </div>
+      </div>
+
+      <div class="trust-row">
+        <div class="trust-badge"><strong>🔒</strong>Secure<br>Payment</div>
+        <div class="trust-badge"><strong>✅</strong>100%<br>Authentic</div>
+        <div class="trust-badge"><strong>🏥</strong>Medical<br>Grade</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Approval bar -->
+  <div class="approve-bar">
+    <div class="approve-text">
+      <strong>Does this layout look right?</strong> Left side scrolls through gallery → description → specs → features → reviews. Right panel stays sticky with price, quantity and Add to Cart always visible.
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

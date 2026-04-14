@@ -1,0 +1,116 @@
+<h2>Add-to-Cart Panel Behaviour</h2>
+<p class="subtitle">As the user scrolls down past the hero, should the buy panel stay visible?</p>
+
+<style>
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 24px; }
+  .mockup { border-radius: 14px; border: 2px solid #e2e8f0; background: #fff; cursor: pointer; transition: all 0.2s; overflow: hidden; }
+  .mockup:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.09); }
+  .mockup.selected { border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(59,130,246,0.15); }
+  .mockup-header { background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 9px 14px; font-size: 11px; font-weight: 700; color: #64748b; }
+  .mockup-body { padding: 14px; }
+
+  .page-sim { border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; height: 200px; position: relative; background: #fafafa; }
+
+  /* Scroll indicator arrow */
+  .scroll-arrow { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .arr { width: 8px; height: 8px; border-right: 2px solid #94a3b8; border-bottom: 2px solid #94a3b8; transform: rotate(45deg); }
+
+  /* Option A - Static, scrolls away */
+  .page-a-hero { padding: 10px; display: flex; gap: 8px; border-bottom: 1px solid #e2e8f0; }
+  .page-a-img { width: 50px; height: 50px; background: linear-gradient(135deg,#dbeafe,#bfdbfe); border-radius: 8px; flex-shrink: 0; }
+  .page-a-info { flex: 1; }
+  .page-a-name { font-size: 8px; font-weight: 700; color: #0f172a; margin-bottom: 3px; }
+  .page-a-price { font-size: 12px; font-weight: 800; color: #2563eb; margin-bottom: 4px; }
+  .page-a-btn { background: #1d4ed8; color: #fff; border-radius: 6px; text-align: center; font-size: 8px; font-weight: 700; padding: 5px; }
+  .page-a-content { padding: 10px; }
+  .content-bar { height: 5px; border-radius: 3px; background: #e2e8f0; margin-bottom: 5px; }
+  .content-bar.w-full { width: 100%; }
+  .content-bar.w-3q { width: 75%; }
+  .content-bar.w-half { width: 55%; }
+  .page-a-note { position: absolute; bottom: 8px; left: 8px; right: 8px; background: #fef3c7; border: 1px solid #fde68a; border-radius: 6px; padding: 5px 8px; font-size: 8px; color: #92400e; font-weight: 600; }
+
+  /* Option B - Sticky sidebar */
+  .page-b-layout { display: flex; height: 100%; }
+  .page-b-left { flex: 1; padding: 10px; border-right: 1px solid #e2e8f0; overflow: hidden; }
+  .page-b-img-main { width: 100%; height: 70px; background: linear-gradient(135deg,#dbeafe,#bfdbfe); border-radius: 8px; margin-bottom: 6px; }
+  .page-b-thumbs { display: flex; gap: 4px; }
+  .page-b-thumb { width: 20px; height: 20px; border-radius: 4px; background: #e2e8f0; border: 1px solid #e2e8f0; }
+  .page-b-thumb.active { border-color: #3b82f6; background: #eff6ff; }
+  .page-b-desc { margin-top: 8px; }
+  .page-b-right { width: 110px; padding: 10px; position: sticky; top: 0; background: #fff; }
+  .page-b-name { font-size: 7px; font-weight: 700; color: #0f172a; margin-bottom: 4px; line-height: 1.3; }
+  .page-b-price { font-size: 13px; font-weight: 800; color: #2563eb; margin-bottom: 2px; }
+  .page-b-stock { font-size: 7px; color: #16a34a; font-weight: 600; margin-bottom: 6px; }
+  .page-b-qty { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; }
+  .page-b-qty-btn { width: 18px; height: 18px; border-radius: 4px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #475569; font-weight: 700; }
+  .page-b-qty-val { font-size: 9px; font-weight: 700; color: #0f172a; width: 16px; text-align: center; }
+  .page-b-btn { background: #1d4ed8; color: #fff; border-radius: 6px; text-align: center; font-size: 8px; font-weight: 700; padding: 6px; margin-bottom: 4px; }
+  .page-b-ship { font-size: 7px; color: #64748b; text-align: center; line-height: 1.4; }
+  .sticky-badge { position: absolute; top: 8px; right: 8px; background: #22c55e; color: #fff; font-size: 7px; font-weight: 700; padding: 2px 6px; border-radius: 10px; }
+</style>
+
+<div class="split">
+
+  <div class="mockup" data-choice="a" onclick="toggleSelect(this)">
+    <div class="mockup-header">Option A — Standard scroll</div>
+    <div class="mockup-body">
+      <div class="page-sim">
+        <div class="page-a-hero">
+          <div class="page-a-img"></div>
+          <div class="page-a-info">
+            <div class="page-a-name">Advanced Digital Stethoscope</div>
+            <div class="page-a-price">AED 1,100</div>
+            <div class="page-a-btn">Add to Cart</div>
+          </div>
+        </div>
+        <div class="page-a-content">
+          <div class="content-bar w-full"></div>
+          <div class="content-bar w-3q"></div>
+          <div class="content-bar w-half"></div>
+          <div class="content-bar w-full" style="margin-top:8px"></div>
+          <div class="content-bar w-3q"></div>
+        </div>
+        <div class="page-a-note">⚠ Add to Cart button scrolls out of view</div>
+      </div>
+      <p style="font-size:11px;color:#64748b;margin-top:12px;line-height:1.5;">Simple layout. Add-to-cart is in the hero and disappears as you read more content.</p>
+    </div>
+  </div>
+
+  <div class="mockup" data-choice="b" onclick="toggleSelect(this)">
+    <div class="mockup-header">Option B — Sticky buy panel</div>
+    <div class="mockup-body">
+      <div class="page-sim" style="position:relative;">
+        <div class="page-b-layout">
+          <div class="page-b-left">
+            <div class="page-b-img-main"></div>
+            <div class="page-b-thumbs">
+              <div class="page-b-thumb active"></div>
+              <div class="page-b-thumb"></div>
+              <div class="page-b-thumb"></div>
+            </div>
+            <div class="page-b-desc">
+              <div class="content-bar w-full" style="margin-top:8px"></div>
+              <div class="content-bar w-3q"></div>
+              <div class="content-bar w-half"></div>
+            </div>
+          </div>
+          <div class="page-b-right">
+            <div class="sticky-badge">Sticky</div>
+            <div class="page-b-name">Advanced Digital Stethoscope</div>
+            <div class="page-b-price">AED 1,100</div>
+            <div class="page-b-stock">✓ In Stock</div>
+            <div class="page-b-qty">
+              <div class="page-b-qty-btn">−</div>
+              <div class="page-b-qty-val">1</div>
+              <div class="page-b-qty-btn">+</div>
+            </div>
+            <div class="page-b-btn">Add to Cart</div>
+            <div class="page-b-ship">Free delivery<br>over AED 367</div>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:11px;color:#64748b;margin-top:12px;line-height:1.5;">Image + content on the left, sticky buy panel always on the right. Button is always visible no matter how far you scroll.</p>
+    </div>
+  </div>
+
+</div>
