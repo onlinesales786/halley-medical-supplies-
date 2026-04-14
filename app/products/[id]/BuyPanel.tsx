@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import {
   ShoppingCart, Heart, Minus, Plus, Truck,
   Calendar, RefreshCw, Lock, ShieldCheck, Activity,
@@ -43,15 +43,26 @@ export default function BuyPanel({ productId, name, price, category, rating, rev
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(false);
   const [added, setAdded] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleAddToCart = async () => {
     setLoading(true);
-    await addItem(productId, quantity);
-    setLoading(false);
-    setAdded(true);
-    openCart();
-    setTimeout(() => setAdded(false), 2000);
+    try {
+      await addItem(productId, quantity);
+      setAdded(true);
+      openCart();
+      if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => setAdded(false), 2000);
+    } finally {
+      setLoading(false);
+    }
   };
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const priceAED = parseFloat(toAED(price));
   const subtotalAED = (priceAED * quantity).toFixed(2);
@@ -120,7 +131,7 @@ export default function BuyPanel({ productId, name, price, category, rating, rev
       {/* Add to Cart */}
       <button
         onClick={handleAddToCart}
-        disabled={loading}
+        disabled={loading || added}
         className={`w-full flex items-center justify-center gap-2 py-3.5 rounded-xl text-sm font-bold mb-3 transition-all duration-200 ${
           added
             ? 'bg-green-600 text-white'
