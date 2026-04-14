@@ -1,6 +1,4 @@
 import { supabaseAdmin } from '../../lib/supabase';
-import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Check } from 'lucide-react';
 import Breadcrumbs from '../../components/Breadcrumbs';
